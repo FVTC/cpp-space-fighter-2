@@ -1,6 +1,7 @@
 
 #include "Ship.h"
 #include "Level.h"
+#include <iostream>
 
 
 Ship::Ship()
@@ -26,7 +27,17 @@ void Ship::Hit(const float damage)
 	if (m_isInvulnurable) return;
 
 	m_hitPoints -= damage;
+
+	std::cout << ToString()
+		<< " HP: "
+		<< m_hitPoints
+		<< "/"
+		<< m_maxHitPoints
+		<< std::endl;
+
 	if (m_hitPoints > 0) return;
+
+	std::cout << ToString() << " was destroyed!" << std::endl; //prints message to console when ship is destroyed.
 
 	GameObject::Deactivate();
 	GetCurrentLevel()->SpawnExplosion(this);
@@ -68,7 +79,7 @@ void Ship::FireWeapons(TriggerType triggerType)
 	for (; m_attachmentIt != m_attachments.end(); m_attachmentIt++)
 	{
 		if (m_attachmentIt->second->GetAttachmentType() != "Weapon") continue;
-		((Weapon *)(m_attachmentIt->second))->Fire(triggerType);
+		((Weapon*)(m_attachmentIt->second))->Fire(triggerType);
 	}
 }
 

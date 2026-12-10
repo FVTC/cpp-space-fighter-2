@@ -41,7 +41,9 @@ public:
 	/** @brief Load a specific level.
 		@param levelIndex The index of the level to load. */
 	virtual void LoadLevel(const int levelIndex);
-
+	
+	//gameplay screens should be able to pause the game, so this returns true.
+	bool CanPause() const override{ return true; }
 
 private:
 

@@ -50,8 +50,9 @@ namespace KatanaEngine
 			@param spriteBatch A reference to the game's sprite batch, used for rendering. */
 		virtual void Draw(SpriteBatch& spriteBatch);
 
-
 	private:
+				
+		bool m_isPaused = false;
 
 		Game *m_pGame;
 

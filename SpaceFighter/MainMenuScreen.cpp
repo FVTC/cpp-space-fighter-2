@@ -6,7 +6,7 @@
 MainMenuScreen::MainMenuScreen()
 {
 	// when the screen is removed, quit the game
-	SetOnRemove([this](){ GetGame()->Quit(); });
+	SetOnRemove([this]() { GetGame()->Quit(); });
 
 	SetTransitionInTime(1);
 	SetTransitionOutTime(0.5f);
@@ -22,9 +22,9 @@ void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 
 	// Create the menu items
 	const int COUNT = 2;
-	MenuItem *pItem;
+	MenuItem* pItem;
 	Font::SetLoadSize(20, true);
-	Font *pFont = resourceManager.Load<Font>("Fonts\\arial.ttf");
+	Font* pFont = resourceManager.Load<Font>("Fonts\\arial.ttf");
 
 	SetDisplayCount(COUNT);
 
@@ -36,17 +36,17 @@ void MainMenuScreen::LoadContent(ResourceManager& resourceManager)
 		pItem = new MenuItem(text[i]);
 		pItem->SetPosition(Vector2(100, 100 + 50 * i));
 		pItem->SetFont(pFont);
-		pItem->SetColor(Color::BLUE);
+		pItem->SetColor(Color::LIMEGREEN);
 		pItem->SetSelected(i == 0);
 		AddMenuItem(pItem);
 	}
 
 	// when "Start Game" is selected, replace the "SetRemoveCallback" delegate
 	// so that it doesn't quit the game (originally set in the constructor)
-	GetMenuItem(START_GAME)->SetOnSelect([this](){
-		SetOnRemove([this](){ AddScreen(new GameplayScreen()); });
+	GetMenuItem(START_GAME)->SetOnSelect([this]() {
+		SetOnRemove([this]() { AddScreen(new GameplayScreen(0)); });
 		Exit();
-	});
+		});
 
 	// bind the Exit method to the quit menu item
 	GetMenuItem(QUIT)->SetOnSelect(std::bind(&MainMenuScreen::Exit, this));
@@ -62,7 +62,7 @@ void MainMenuScreen::Update(const GameTime& gameTime)
 	{
 		pItem->SetAlpha(alpha);
 		isSelected = pItem->IsSelected();
-		pItem->SetColor(isSelected ? Color::WHITE : Color::BLUE);
+		pItem->SetColor(isSelected ? Color::LIGHTYELLOW : Color::LIMEGREEN);
 		pItem->SetTextOffset(isSelected ? Vector2::UNIT_X * offset : Vector2::ZERO);
 	}
 
@@ -72,7 +72,7 @@ void MainMenuScreen::Update(const GameTime& gameTime)
 void MainMenuScreen::Draw(SpriteBatch& spriteBatch)
 {
 	spriteBatch.Begin();
-	spriteBatch.Draw(m_pTexture, m_texturePosition, Color::WHITE * GetAlpha(), m_pTexture->GetCenter());
+	spriteBatch.Draw(m_pTexture, m_texturePosition, Color::LIGHTYELLOW * GetAlpha(), m_pTexture->GetCenter());
 	MenuScreen::Draw(spriteBatch);
 	spriteBatch.End();
 }

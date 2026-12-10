@@ -117,6 +117,8 @@ namespace KatanaEngine
 			@return Returns the transition time in seconds. */
 		virtual double GetTransitionOutTime() const { return m_transitionOutTime; }
 
+		//If screen can be paused or not. So that only gameplay screens can be paused and not menus or other screens.
+		virtual bool CanPause() const { return false; }
 
 	protected:
 

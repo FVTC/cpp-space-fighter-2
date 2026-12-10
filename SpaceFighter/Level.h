@@ -5,6 +5,7 @@
 #include "PlayerShip.h"
 #include "CollisionManager.h"
 #include "Explosion.h"
+#include "SpeedBoostPowerUp.h"
 
 using namespace KatanaEngine;
 
@@ -26,7 +27,7 @@ public:
 	virtual void LoadContent(ResourceManager& resourceManager);
 
 	/** @brief Unload the content for the level. */
-	virtual void UnloadContent() { };
+	virtual void UnloadContent() {};
 
 	/** @brief Handle input for the level.
 		@param input The current state of all player input devices. */
@@ -130,7 +131,7 @@ protected:
 
 private:
 
-	static std::vector<Explosion *> s_explosions;
+	static std::vector<Explosion*> s_explosions;
 	//std::vector<Explosion *>::iterator m_explosionIt;
 
 	CollisionManager* m_pCollisionManager = nullptr;
@@ -140,6 +141,11 @@ private:
 	AudioSample* m_pAudio = nullptr;
 
 	Texture* m_pBackground = nullptr;
+
+	// Adds a heart sprite to the HUD to represent the player's health.
+	Texture* m_pHeartTexture = nullptr;
+
+	Font* m_pHudFont = nullptr;
 
 	std::vector<GameObject*>* m_pSectors;
 
@@ -152,6 +158,9 @@ private:
 	std::vector<GameObject*>::iterator m_gameObjectIt;
 
 	PlayerShip* m_pPlayerShip;
+
+	SpeedBoostPowerUp* m_pSpeedBoost = nullptr;
+
 	std::vector<Projectile*> m_projectiles;
 
 	void CheckCollisions(std::vector<GameObject*>& sector);

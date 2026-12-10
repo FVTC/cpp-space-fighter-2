@@ -170,6 +170,7 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="BioEnemyArmored.cpp" />
     <ClCompile Include="BioEnemyShip.cpp" />
     <ClCompile Include="Blaster.cpp" />
     <ClCompile Include="CollisionManager.cpp" />
@@ -187,6 +188,7 @@
     <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="Ship.cpp" />
     <ClCompile Include="SpaceFighter.cpp" />
+    <ClCompile Include="SpeedBoostPowerUp.cpp" />
     <ClCompile Include="TriggerType.cpp" />
     <ClCompile Include="Weapon.cpp" />
   </ItemGroup>
@@ -196,6 +198,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BioEnemyArmored.h" />
     <ClInclude Include="BioEnemyShip.h" />
     <ClInclude Include="Blaster.h" />
     <ClInclude Include="CollisionManager.h" />
@@ -212,6 +215,7 @@
     <ClInclude Include="Projectile.h" />
     <ClInclude Include="Ship.h" />
     <ClInclude Include="SpaceFighter.h" />
+    <ClInclude Include="SpeedBoostPowerUp.h" />
     <ClInclude Include="TriggerType.h" />
     <ClInclude Include="Weapon.h" />
   </ItemGroup>

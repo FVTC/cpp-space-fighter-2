@@ -79,7 +79,6 @@ namespace KatanaEngine
 		/** @brief Quits the game. */
 		virtual void Quit() { m_isRunning = false; }
 
-
 	protected:
 
 		/** @brief Sets the screen resolution.
@@ -121,7 +120,7 @@ namespace KatanaEngine
 
 
 	private:
-
+		
 		static int s_screenWidth;
 		static int s_screenHeight;
 

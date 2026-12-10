@@ -53,6 +53,9 @@ namespace KatanaEngine
 		AudioSample::ReserveSamples(10);
 
 		srand(time(nullptr));
+
+
+
 	}
 
 
@@ -85,7 +88,7 @@ namespace KatanaEngine
 
 	int Game::Run()
 	{
-		m_isRunning = true;
+		m_isRunning = true;		
 
 		if (!m_isInitialized)
 		{
@@ -137,6 +140,8 @@ namespace KatanaEngine
 
 		al_start_timer(pTimer);
 		ALLEGRO_EVENT alEvent;
+
+
 
 		while (IsRunning())
 		{
@@ -191,7 +196,7 @@ namespace KatanaEngine
 
 		return 0;
 	}
-
+	
 	void Game::DisplayFrameRate()
 	{
 		m_currentTime = al_get_time();

@@ -56,6 +56,13 @@ public:
 	virtual void ConfineToScreen(const bool isConfined = true) { m_isConfinedToScreen = isConfined; }
 
 
+	/** @brief Activates a speed boost for the player ship. */
+	virtual void ActivateSpeedBoost();
+
+	virtual bool IsSpeedBoostActive() const { return m_speedBoostActive; }
+
+	virtual float GetSpeedBoostTimer() const { return m_speedBoostTimer; }
+
 protected:
 
 	/** @brief Sets the responsiveness of the player ship.
@@ -81,5 +88,17 @@ private:
 	bool m_isConfinedToScreen = false;
 
 	Texture* m_pTexture = nullptr;
+
+	Texture* m_pNormalTexture = nullptr;
+
+	Texture* m_pBoostTexture = nullptr;
+
+	bool m_speedBoostActive = false;
+
+	float m_speedBoostTimer = 0.0f;
+
+	float m_normalSpeed = 800.0f;
+
+	float m_boostSpeed = 1600.0f;
 
 };

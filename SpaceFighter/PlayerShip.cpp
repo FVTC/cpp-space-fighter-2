@@ -7,7 +7,14 @@ void PlayerShip::LoadContent(ResourceManager& resourceManager)
 	ConfineToScreen();
 	SetResponsiveness(0.1);
 
-	m_pTexture = resourceManager.Load<Texture>("Textures\\PlayerShip.png");
+	m_pNormalTexture =
+		resourceManager.Load<Texture>("Textures\\PlayerShip.png");
+
+	m_pBoostTexture =
+		resourceManager.Load<Texture>("Textures\\PlayerShipBoost.png");
+
+	m_pTexture = m_pNormalTexture;
+
 
 	AudioSample* pAudio = resourceManager.Load<AudioSample>("Audio\\Effects\\Laser.wav");
 	pAudio->SetVolume(0.5f);
@@ -32,7 +39,6 @@ void PlayerShip::HandleInput(const InputState& input)
 		if (input.IsKeyDown(Key::UP)) direction.Y--;
 		if (input.IsKeyDown(Key::Right)) direction.X++;
 		if (input.IsKeyDown(Key::Left)) direction.X--;
-
 		// Normalize the direction
 		if (direction.X != 0 && direction.Y != 0)
 		{
@@ -66,8 +72,23 @@ void PlayerShip::HandleInput(const InputState& input)
 }
 
 
+
 void PlayerShip::Update(const GameTime& gameTime)
 {
+	if (m_speedBoostActive)
+	{
+		m_speedBoostTimer -= gameTime.GetElapsedTime();
+
+		if (m_speedBoostTimer <= 0)
+		{
+			m_speedBoostActive = false;
+
+			SetSpeed(m_normalSpeed);
+
+			m_pTexture = m_pNormalTexture;
+		}
+	}
+
 	// Get the velocity for the direction that the player is trying to go.
 	Vector2 targetVelocity = m_desiredDirection * GetSpeed() * gameTime.GetElapsedTime();
 	// We can't go from 0-100 mph instantly! This line interpolates the velocity for us.
@@ -120,6 +141,19 @@ void PlayerShip::Draw(SpriteBatch& spriteBatch)
 	}
 }
 
+
+// Activates a speed boost for the player ship. //
+
+void PlayerShip::ActivateSpeedBoost()
+{
+	m_speedBoostActive = true;
+
+	m_speedBoostTimer = 15.0f; // Sets the duration of the speed boost to 15 seconds //
+
+	SetSpeed(m_boostSpeed);
+
+	m_pTexture = m_pBoostTexture;
+}
 
 Vector2 PlayerShip::GetHalfDimensions() const
 {

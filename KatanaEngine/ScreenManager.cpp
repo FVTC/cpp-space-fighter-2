@@ -24,6 +24,21 @@ namespace KatanaEngine
 
 	void ScreenManager::HandleInput(const InputState& input)
 	{
+
+#pragma region Pause function
+		const bool canPause = !m_screens.empty() && m_screens.back()->CanPause();
+
+		if(canPause && input.IsNewKeyPress(Key::ENTER))
+		{
+			m_isPaused = !m_isPaused;
+		}
+
+		if (m_isPaused)
+		{
+			return;
+		}
+#pragma endregion		
+
 		if (!m_screens.empty())
 		{
 			bool update = true;
@@ -43,7 +58,7 @@ namespace KatanaEngine
 
 	void ScreenManager::Update(const GameTime& gameTime)
 	{
-		Screen *pScreen;
+		Screen *pScreen;		
 
 		if (!m_screensToAdd.empty())
 		{
@@ -51,7 +66,7 @@ namespace KatanaEngine
 			m_screensToAdd.clear();
 		}
 
-		if (!m_screens.empty())
+		if (!m_isPaused && !m_screens.empty()) // only update screens if the game is not paused
 		{
 			bool update = true;
 
@@ -123,13 +138,15 @@ namespace KatanaEngine
 					spriteBatch.End();
 				}
 			}
-
+			
 			m_screensToDraw.clear();
 		}
 	}
 
 	void ScreenManager::AddScreen(Screen *pScreen)
 	{
+		m_isPaused = false; // reset pause state when a new screen is added
+
 		pScreen->SetScreenManager(*this);
 		pScreen->LoadContent(*GetResourceManager());
 

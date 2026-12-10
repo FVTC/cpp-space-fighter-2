@@ -10,6 +10,7 @@ using namespace KatanaEngine;
 
 SpaceFighter::SpaceFighter()
 {
+	
 	SetScreenResolution(1600, 900);
 	SetFullScreen(false);
 
